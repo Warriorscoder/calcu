@@ -80,7 +80,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #4**: App Theme configuration  
   - **Branch**: `setup-app-theme`  
   - **Commit**: `add light and dark theme configurations`
-- [ ] **PR #5**: Domain Entity `Task`  
+- [x] **PR #5**: Domain Entity `Task`  
   - **Branch**: `add-task-entity`  
   - **Commit**: `create task domain entity`
 - [ ] **PR #6**: Repository Contract `TaskRepository`  
