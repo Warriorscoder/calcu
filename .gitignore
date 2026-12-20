@@ -1,0 +1,58 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+server.key
+Thumbs.db
+
+# User-specific / Local state (stays on machine across branch switches)
+PLAN.md
+*.local
+.env
+.env.*
+!.env.example
+local.properties
+local_config/
+local_notes/
+.workspace/
+
+# Node / Web dependencies (if applicable)
+node_modules/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+ephemeral/
+
+# Android
+android/.gradle/
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/local.properties
+
+# iOS / macOS
+ios/Runner/Assets.xcassets/
+ios/.symlinks/
+ios/Pods/
+ios/Frameworks/
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+
+# IDE & Editor files
+.idea/
+*.iml
+.vscode/
