@@ -77,7 +77,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #3**: Core UI constants  
   - **Branch**: `add-core-constants`  
   - **Commit**: `add app colors strings and layout constants`
-- [ ] **PR #4**: App Theme configuration  
+- [x] **PR #4**: App Theme configuration  
   - **Branch**: `setup-app-theme`  
   - **Commit**: `add light and dark theme configurations`
 - [ ] **PR #5**: Domain Entity `Task`  
