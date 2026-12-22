@@ -109,7 +109,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #12**: Local Data Source interface  
   - **Branch**: `add-local-datasource-interface`  
   - **Commit**: `add task local data source contract`
-- [ ] **PR #13**: Storage client wrapper  
+- [x] **PR #13**: Storage client wrapper  
   - **Branch**: `add-storage-client`  
   - **Commit**: `add shared preferences storage client`
 - [ ] **PR #14**: Local Data Source implementation  
