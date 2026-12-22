@@ -106,7 +106,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #11**: `TaskModel` data class  
   - **Branch**: `add-task-model`  
   - **Commit**: `add task model with JSON serialization`
-- [ ] **PR #12**: Local Data Source interface  
+- [x] **PR #12**: Local Data Source interface  
   - **Branch**: `add-local-datasource-interface`  
   - **Commit**: `add task local data source contract`
 - [ ] **PR #13**: Storage client wrapper  
