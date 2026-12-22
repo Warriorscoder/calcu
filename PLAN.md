@@ -83,19 +83,19 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #5**: Domain Entity `Task`  
   - **Branch**: `add-task-entity`  
   - **Commit**: `create task domain entity`
-- [ ] **PR #6**: Repository Contract `TaskRepository`  
+- [x] **PR #6**: Repository Contract `TaskRepository`  
   - **Branch**: `add-task-repository-interface`  
   - **Commit**: `add task repository interface`
-- [ ] **PR #7**: Core Failure classes  
+- [x] **PR #7**: Core Failure classes  
   - **Branch**: `add-failure-classes`  
   - **Commit**: `add core failure and exception handling`
-- [ ] **PR #8**: Task Filter Enum  
+- [x] **PR #8**: Task Filter Enum  
   - **Branch**: `add-task-filter-enum`  
   - **Commit**: `add task filter enum for all pending completed`
-- [ ] **PR #9**: Service Locator setup  
+- [x] **PR #9**: Service Locator setup  
   - **Branch**: `setup-service-locator`  
   - **Commit**: `add dependency injection locator`
-- [ ] **PR #10**: Get Tasks Use Case  
+- [x] **PR #10**: Get Tasks Use Case  
   - **Branch**: `add-get-tasks-usecase`  
   - **Commit**: `add get tasks use case`
 
