@@ -124,7 +124,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #17**: Toggle Task Use Case  
   - **Branch**: `add-toggle-task-usecase`  
   - **Commit**: `add use case to toggle task completion`
-- [ ] **PR #18**: Delete Task Use Case  
+- [x] **PR #18**: Delete Task Use Case  
   - **Branch**: `add-delete-task-usecase`  
   - **Commit**: `add use case to delete task`
 - [ ] **PR #19**: Clear Completed Use Case  
