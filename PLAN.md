@@ -118,7 +118,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #15**: Repository implementation  
   - **Branch**: `add-task-repository-impl`  
   - **Commit**: `implement task repository with local source`
-- [ ] **PR #16**: Add Task Use Case  
+- [x] **PR #16**: Add Task Use Case  
   - **Branch**: `add-add-task-usecase`  
   - **Commit**: `add use case to create new task`
 - [ ] **PR #17**: Toggle Task Use Case  
