@@ -127,7 +127,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #18**: Delete Task Use Case  
   - **Branch**: `add-delete-task-usecase`  
   - **Commit**: `add use case to delete task`
-- [ ] **PR #19**: Clear Completed Use Case  
+- [x] **PR #19**: Clear Completed Use Case  
   - **Branch**: `add-clear-completed-usecase`  
   - **Commit**: `add use case to clear completed tasks`
 - [ ] **PR #20**: Data layer unit tests  
