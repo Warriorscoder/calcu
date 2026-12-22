@@ -115,7 +115,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #14**: Local Data Source implementation  
   - **Branch**: `add-local-datasource-impl`  
   - **Commit**: `implement local data source storage CRUD`
-- [ ] **PR #15**: Repository implementation  
+- [x] **PR #15**: Repository implementation  
   - **Branch**: `add-task-repository-impl`  
   - **Commit**: `implement task repository with local source`
 - [ ] **PR #16**: Add Task Use Case  
