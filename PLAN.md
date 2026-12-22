@@ -103,7 +103,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 
 ### DAY 2: Data Layer & Local Storage Engine (PR #11 - #20)
 
-- [ ] **PR #11**: `TaskModel` data class  
+- [x] **PR #11**: `TaskModel` data class  
   - **Branch**: `add-task-model`  
   - **Commit**: `add task model with JSON serialization`
 - [ ] **PR #12**: Local Data Source interface  
