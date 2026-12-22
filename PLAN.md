@@ -130,7 +130,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #19**: Clear Completed Use Case  
   - **Branch**: `add-clear-completed-usecase`  
   - **Commit**: `add use case to clear completed tasks`
-- [ ] **PR #20**: Data layer unit tests  
+- [x] **PR #20**: Data layer unit tests  
   - **Branch**: `add-data-layer-tests`  
   - **Commit**: `add unit tests for task model and local data source`
 
