@@ -1,0 +1,95 @@
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:warriourapp/domain/entities/task.dart';
+import 'package:warriourapp/domain/entities/task_filter.dart';
+import 'package:warriourapp/domain/usecases/add_task.dart';
+import 'package:warriourapp/domain/usecases/clear_completed_tasks.dart';
+import 'package:warriourapp/domain/usecases/delete_task.dart';
+import 'package:warriourapp/domain/usecases/get_tasks.dart';
+import 'package:warriourapp/domain/usecases/toggle_task.dart';
+import 'package:warriourapp/presentation/bloc/bloc.dart';
+
+class MockGetTasks extends Mock implements GetTasks {}
+class MockAddTask extends Mock implements AddTask {}
+class MockToggleTask extends Mock implements ToggleTask {}
+class MockDeleteTask extends Mock implements DeleteTask {}
+class MockClearCompletedTasks extends Mock implements ClearCompletedTasks {}
+
+void main() {
+  late TaskBloc taskBloc;
+  late MockGetTasks mockGetTasks;
+  late MockAddTask mockAddTask;
+  late MockToggleTask mockToggleTask;
+  late MockDeleteTask mockDeleteTask;
+  late MockClearCompletedTasks mockClearCompletedTasks;
+
+  final tTask = Task(
+    id: '1',
+    title: 'Test Task',
+    isCompleted: false,
+    createdAt: DateTime.parse('2026-01-01T00:00:00.000Z'),
+  );
+
+  setUpAll(() {
+    registerFallbackValue(tTask);
+  });
+
+  setUp(() {
+    mockGetTasks = MockGetTasks();
+    mockAddTask = MockAddTask();
+    mockToggleTask = MockToggleTask();
+    mockDeleteTask = MockDeleteTask();
+    mockClearCompletedTasks = MockClearCompletedTasks();
+
+    taskBloc = TaskBloc(
+      getTasks: mockGetTasks,
+      addTask: mockAddTask,
+      toggleTask: mockToggleTask,
+      deleteTask: mockDeleteTask,
+      clearCompletedTasks: mockClearCompletedTasks,
+    );
+  });
+
+  tearDown(() {
+    taskBloc.close();
+  });
+
+  test('initial state should be TaskInitial', () {
+    expect(taskBloc.state, equals(const TaskInitial()));
+  });
+
+  group('LoadTasksEvent', () {
+    blocTest<TaskBloc, TaskState>(
+      'should emit [TaskLoading, TaskLoaded] when getTasks succeeds',
+      build: () {
+        when(() => mockGetTasks()).thenAnswer((_) async => [tTask]);
+        return taskBloc;
+      },
+      act: (bloc) => bloc.add(const LoadTasksEvent()),
+      expect: () => [
+        const TaskLoading(),
+        TaskLoaded(tasks: [tTask]),
+      ],
+    );
+  });
+
+  group('FilterTasksEvent & SearchTasksEvent', () {
+    blocTest<TaskBloc, TaskState>(
+      'should update filter and search query when state is TaskLoaded',
+      build: () {
+        when(() => mockGetTasks()).thenAnswer((_) async => [tTask]);
+        return taskBloc;
+      },
+      seed: () => TaskLoaded(tasks: [tTask]),
+      act: (bloc) {
+        bloc.add(const FilterTasksEvent(TaskFilter.pending));
+        bloc.add(const SearchTasksEvent('Test'));
+      },
+      expect: () => [
+        TaskLoaded(tasks: [tTask], filter: TaskFilter.pending),
+        TaskLoaded(tasks: [tTask], filter: TaskFilter.pending, searchQuery: 'Test'),
+      ],
+    );
+  });
+}
