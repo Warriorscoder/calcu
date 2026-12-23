@@ -144,7 +144,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #22**: Task Event definitions  
   - **Branch**: `add-task-events`  
   - **Commit**: `add task BLoC events`
-- [ ] **PR #23**: Task BLoC implementation  
+- [x] **PR #23**: Task BLoC implementation  
   - **Branch**: `add-task-bloc`  
   - **Commit**: `implement task bloc logic`
 - [ ] **PR #24**: Custom Button component  
