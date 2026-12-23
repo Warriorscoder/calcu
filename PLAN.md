@@ -138,7 +138,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 
 ### DAY 3: State Management & Presentation Layer Base (PR #21 - #30)
 
-- [ ] **PR #21**: Task State definitions  
+- [x] **PR #21**: Task State definitions  
   - **Branch**: `add-task-states`  
   - **Commit**: `add task UI states`
 - [ ] **PR #22**: Task Event definitions  
