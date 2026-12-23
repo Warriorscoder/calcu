@@ -141,7 +141,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #21**: Task State definitions  
   - **Branch**: `add-task-states`  
   - **Commit**: `add task UI states`
-- [ ] **PR #22**: Task Event definitions  
+- [x] **PR #22**: Task Event definitions  
   - **Branch**: `add-task-events`  
   - **Commit**: `add task BLoC events`
 - [ ] **PR #23**: Task BLoC implementation  
