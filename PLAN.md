@@ -147,7 +147,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #23**: Task BLoC implementation  
   - **Branch**: `add-task-bloc`  
   - **Commit**: `implement task bloc logic`
-- [ ] **PR #24**: Custom Button component  
+- [x] **PR #24**: Custom Button component  
   - **Branch**: `add-custom-button-widget`  
   - **Commit**: `add reusable custom button widget`
 - [ ] **PR #25**: Custom Input Field component  
