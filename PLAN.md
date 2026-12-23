@@ -150,7 +150,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #24**: Custom Button component  
   - **Branch**: `add-custom-button-widget`  
   - **Commit**: `add reusable custom button widget`
-- [ ] **PR #25**: Custom Input Field component  
+- [x] **PR #25**: Custom Input Field component  
   - **Branch**: `add-custom-input-field`  
   - **Commit**: `add reusable custom text field widget`
 - [ ] **PR #26**: Todo Header component  
