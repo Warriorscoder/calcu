@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../core/constants/app_colors.dart';
+import '../bloc/task_bloc.dart';
+import '../bloc/task_event.dart';
+import '../bloc/task_state.dart';
+import '../widgets/empty_tasks_view.dart';
+import '../widgets/task_input_bar.dart';
+import '../widgets/task_tile.dart';
+import '../widgets/todo_header.dart';
+
+class TodoListScreen extends StatelessWidget {
+  const TodoListScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Scaffold(
+      backgroundColor:
+          isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+      body: SafeArea(
+        child: Column(
+          children: [
+            const TodoHeader(),
+            TaskInputBar(
+              onAddTask: (title) {
+                context.read<TaskBloc>().add(AddTaskEvent(title));
+              },
+            ),
+            Expanded(
+              child: BlocBuilder<TaskBloc, TaskState>(
+                builder: (context, state) {
+                  if (state is TaskLoading || state is TaskInitial) {
+                    return const Center(child: CircularProgressIndicator());
+                  } else if (state is TaskLoaded) {
+                    final tasks = state.filteredTasks;
+                    if (tasks.isEmpty) {
+                      return const EmptyTasksView();
+                    }
+                    return ListView.builder(
+                      itemCount: tasks.length,
+                      itemBuilder: (context, index) {
+                        final task = tasks[index];
+                        return TaskTile(
+                          task: task,
+                          onToggle: (_) {
+                            context
+                                .read<TaskBloc>()
+                                .add(ToggleTaskEvent(task));
+                          },
+                          onDelete: () {
+                            context
+                                .read<TaskBloc>()
+                                .add(DeleteTaskEvent(task.id));
+                          },
+                        );
+                      },
+                    );
+                  } else if (state is TaskError) {
+                    return Center(
+                      child: Text(
+                        state.message,
+                        style: const TextStyle(color: AppColors.error),
+                      ),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -165,7 +165,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #29**: Empty Tasks View component  
   - **Branch**: `add-empty-tasks-view`  
   - **Commit**: `add empty state view for no tasks`
-- [ ] **PR #30**: Main Todo List Screen layout  
+- [x] **PR #30**: Main Todo List Screen layout  
   - **Branch**: `add-todo-list-screen`  
   - **Commit**: `build main todo list screen layout`
 
