@@ -156,7 +156,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #26**: Todo Header component  
   - **Branch**: `add-todo-header-widget`  
   - **Commit**: `add todo header widget with app title`
-- [ ] **PR #27**: Task Input Bar component  
+- [x] **PR #27**: Task Input Bar component  
   - **Branch**: `add-task-input-bar`  
   - **Commit**: `add task input bar with add button`
 - [ ] **PR #28**: Task Tile component  
