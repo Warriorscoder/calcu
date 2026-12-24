@@ -153,7 +153,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #25**: Custom Input Field component  
   - **Branch**: `add-custom-input-field`  
   - **Commit**: `add reusable custom text field widget`
-- [ ] **PR #26**: Todo Header component  
+- [x] **PR #26**: Todo Header component  
   - **Branch**: `add-todo-header-widget`  
   - **Commit**: `add todo header widget with app title`
 - [ ] **PR #27**: Task Input Bar component  

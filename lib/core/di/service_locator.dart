@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../data/datasources/task_local_datasource.dart';
 import '../../data/datasources/task_local_datasource_impl.dart';
 import '../../data/repositories/task_repository_impl.dart';
@@ -15,7 +16,8 @@ final GetIt sl = GetIt.instance;
 
 Future<void> setupServiceLocator() async {
   // Storage Client
-  final storageClient = await SharedPrefsStorageClient.getInstance();
+  final sharedPreferences = await SharedPreferences.getInstance();
+  final storageClient = SharedPreferencesStorageClient(sharedPreferences);
   sl.registerSingleton<StorageClient>(storageClient);
 
   // Data Sources
