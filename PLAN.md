@@ -159,7 +159,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #27**: Task Input Bar component  
   - **Branch**: `add-task-input-bar`  
   - **Commit**: `add task input bar with add button`
-- [ ] **PR #28**: Task Tile component  
+- [x] **PR #28**: Task Tile component  
   - **Branch**: `add-task-tile-widget`  
   - **Commit**: `add task tile widget with checkbox and delete button`
 - [ ] **PR #29**: Empty Tasks View component  
