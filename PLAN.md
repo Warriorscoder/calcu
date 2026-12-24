@@ -162,7 +162,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #28**: Task Tile component  
   - **Branch**: `add-task-tile-widget`  
   - **Commit**: `add task tile widget with checkbox and delete button`
-- [ ] **PR #29**: Empty Tasks View component  
+- [x] **PR #29**: Empty Tasks View component  
   - **Branch**: `add-empty-tasks-view`  
   - **Commit**: `add empty state view for no tasks`
 - [ ] **PR #30**: Main Todo List Screen layout  
