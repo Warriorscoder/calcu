@@ -5,6 +5,7 @@ import '../bloc/task_bloc.dart';
 import '../bloc/task_event.dart';
 import '../bloc/task_state.dart';
 import '../widgets/empty_tasks_view.dart';
+import '../widgets/task_filter_tab_bar.dart';
 import '../widgets/task_input_bar.dart';
 import '../widgets/task_tile.dart';
 import '../widgets/todo_header.dart';
@@ -27,6 +28,19 @@ class TodoListScreen extends StatelessWidget {
             TaskInputBar(
               onAddTask: (title) {
                 context.read<TaskBloc>().add(AddTaskEvent(title));
+              },
+            ),
+            BlocBuilder<TaskBloc, TaskState>(
+              builder: (context, state) {
+                if (state is TaskLoaded) {
+                  return TaskFilterTabBar(
+                    currentFilter: state.filter,
+                    onFilterSelected: (filter) {
+                      context.read<TaskBloc>().add(FilterTasksEvent(filter));
+                    },
+                  );
+                }
+                return const SizedBox.shrink();
               },
             ),
             Expanded(
