@@ -6,3 +6,4 @@ export 'task_tile.dart';
 export 'empty_tasks_view.dart';
 export 'task_filter_tab_bar.dart';
 export 'task_search_bar.dart';
+export 'summary_card.dart';
