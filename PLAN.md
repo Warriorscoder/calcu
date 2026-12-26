@@ -200,7 +200,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #39**: Theme Switcher button  
   - **Branch**: `add-theme-toggle-button`  
   - **Commit**: `add theme toggle button in header`
-- [ ] **PR #40**: SnackBar feedback service  
+- [x] **PR #40**: SnackBar feedback service  
   - **Branch**: `add-snackbar-service`  
   - **Commit**: `add snackbar feedback for task actions`
 

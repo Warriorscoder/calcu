@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_strings.dart';
+import '../../core/services/snackbar_service.dart';
 import '../bloc/task_bloc.dart';
 import '../bloc/task_event.dart';
 import '../bloc/task_state.dart';
@@ -25,13 +27,20 @@ class TodoListScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor:
           isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
-      body: SafeArea(
-        child: Column(
-          children: [
+      body: BlocListener<TaskBloc, TaskState>(
+        listener: (context, state) {
+          if (state is TaskError) {
+            SnackBarService.showError(context, state.message);
+          }
+        },
+        child: SafeArea(
+          child: Column(
+            children: [
             const TodoHeader(),
             TaskInputBar(
               onAddTask: (title) {
                 context.read<TaskBloc>().add(AddTaskEvent(title));
+                SnackBarService.showSuccess(context, AppStrings.taskAdded);
               },
             ),
             BlocBuilder<TaskBloc, TaskState>(
@@ -64,6 +73,8 @@ class TodoListScreen extends StatelessWidget {
                           context
                               .read<TaskBloc>()
                               .add(const ClearCompletedTasksEvent());
+                          SnackBarService.showInfo(
+                              context, AppStrings.tasksCleared);
                         },
                       ),
                     ],
@@ -100,6 +111,8 @@ class TodoListScreen extends StatelessWidget {
                               context
                                   .read<TaskBloc>()
                                   .add(DeleteTaskEvent(task.id));
+                              SnackBarService.showInfo(
+                                  context, AppStrings.taskDeleted);
                             }
                           },
                         );
@@ -120,6 +133,7 @@ class TodoListScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ),
+  );
   }
 }
