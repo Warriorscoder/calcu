@@ -72,6 +72,95 @@ void main() {
         TaskLoaded(tasks: [tTask]),
       ],
     );
+
+    blocTest<TaskBloc, TaskState>(
+      'should emit [TaskLoading, TaskError] when getTasks fails',
+      build: () {
+        when(() => mockGetTasks()).thenThrow(Exception('Failed to load tasks'));
+        return taskBloc;
+      },
+      act: (bloc) => bloc.add(const LoadTasksEvent()),
+      expect: () => [
+        const TaskLoading(),
+        isA<TaskError>(),
+      ],
+    );
+  });
+
+  group('AddTaskEvent', () {
+    blocTest<TaskBloc, TaskState>(
+      'should call AddTask use case and reload tasks',
+      build: () {
+        when(() => mockAddTask(any())).thenAnswer((_) async {});
+        when(() => mockGetTasks()).thenAnswer((_) async => [tTask]);
+        return taskBloc;
+      },
+      act: (bloc) => bloc.add(const AddTaskEvent('Test Task')),
+      expect: () => [
+        TaskLoaded(tasks: [tTask]),
+      ],
+      verify: (_) {
+        verify(() => mockAddTask(any())).called(1);
+        verify(() => mockGetTasks()).called(1);
+      },
+    );
+  });
+
+  group('ToggleTaskEvent', () {
+    blocTest<TaskBloc, TaskState>(
+      'should call ToggleTask use case and reload tasks',
+      build: () {
+        when(() => mockToggleTask(any())).thenAnswer((_) async {});
+        when(() => mockGetTasks()).thenAnswer((_) async => [tTask]);
+        return taskBloc;
+      },
+      act: (bloc) => bloc.add(ToggleTaskEvent(tTask)),
+      expect: () => [
+        TaskLoaded(tasks: [tTask]),
+      ],
+      verify: (_) {
+        verify(() => mockToggleTask(tTask)).called(1);
+        verify(() => mockGetTasks()).called(1);
+      },
+    );
+  });
+
+  group('DeleteTaskEvent', () {
+    blocTest<TaskBloc, TaskState>(
+      'should call DeleteTask use case and reload tasks',
+      build: () {
+        when(() => mockDeleteTask(any())).thenAnswer((_) async {});
+        when(() => mockGetTasks()).thenAnswer((_) async => []);
+        return taskBloc;
+      },
+      act: (bloc) => bloc.add(const DeleteTaskEvent('1')),
+      expect: () => [
+        const TaskLoaded(tasks: []),
+      ],
+      verify: (_) {
+        verify(() => mockDeleteTask('1')).called(1);
+        verify(() => mockGetTasks()).called(1);
+      },
+    );
+  });
+
+  group('ClearCompletedTasksEvent', () {
+    blocTest<TaskBloc, TaskState>(
+      'should call ClearCompletedTasks use case and reload tasks',
+      build: () {
+        when(() => mockClearCompletedTasks()).thenAnswer((_) async {});
+        when(() => mockGetTasks()).thenAnswer((_) async => [tTask]);
+        return taskBloc;
+      },
+      act: (bloc) => bloc.add(const ClearCompletedTasksEvent()),
+      expect: () => [
+        TaskLoaded(tasks: [tTask]),
+      ],
+      verify: (_) {
+        verify(() => mockClearCompletedTasks()).called(1);
+        verify(() => mockGetTasks()).called(1);
+      },
+    );
   });
 
   group('FilterTasksEvent', () {
