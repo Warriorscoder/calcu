@@ -111,6 +111,49 @@ void main() {
     );
   });
 
+  group('SearchTasksEvent', () {
+    final tTask1 = Task(
+      id: '1',
+      title: 'Buy Groceries',
+      isCompleted: false,
+      createdAt: DateTime.parse('2026-01-01T00:00:00.000Z'),
+    );
+    final tTask2 = Task(
+      id: '2',
+      title: 'Read Book',
+      isCompleted: false,
+      createdAt: DateTime.parse('2026-01-01T00:00:00.000Z'),
+    );
+
+    blocTest<TaskBloc, TaskState>(
+      'should filter tasks by search query case-insensitively',
+      build: () => taskBloc,
+      seed: () => TaskLoaded(tasks: [tTask1, tTask2]),
+      act: (bloc) => bloc.add(const SearchTasksEvent('groceries')),
+      expect: () => [
+        TaskLoaded(tasks: [tTask1, tTask2], searchQuery: 'groceries'),
+      ],
+      verify: (bloc) {
+        final state = bloc.state as TaskLoaded;
+        expect(state.filteredTasks, equals([tTask1]));
+      },
+    );
+
+    blocTest<TaskBloc, TaskState>(
+      'should return empty filtered tasks when query matches nothing',
+      build: () => taskBloc,
+      seed: () => TaskLoaded(tasks: [tTask1, tTask2]),
+      act: (bloc) => bloc.add(const SearchTasksEvent('nonexistent')),
+      expect: () => [
+        TaskLoaded(tasks: [tTask1, tTask2], searchQuery: 'nonexistent'),
+      ],
+      verify: (bloc) {
+        final state = bloc.state as TaskLoaded;
+        expect(state.filteredTasks, isEmpty);
+      },
+    );
+  });
+
   group('FilterTasksEvent & SearchTasksEvent', () {
     blocTest<TaskBloc, TaskState>(
       'should update filter and search query when state is TaskLoaded',
