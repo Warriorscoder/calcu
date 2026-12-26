@@ -173,7 +173,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 
 ### DAY 4: Enhanced Features - Filtering, Search & Theme Switching (PR #31 - #40)
 
-- [ ] **PR #31**: Filter event handling in BLoC  
+- [x] **PR #31**: Filter event handling in BLoC  
   - **Branch**: `add-filter-bloc-event`  
   - **Commit**: `add task filter state logic`
 - [ ] **PR #32**: Task Filter Tab Bar component  

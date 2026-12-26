@@ -74,6 +74,43 @@ void main() {
     );
   });
 
+  group('FilterTasksEvent', () {
+    final tCompletedTask = Task(
+      id: '2',
+      title: 'Completed Task',
+      isCompleted: true,
+      createdAt: DateTime.parse('2026-01-01T00:00:00.000Z'),
+    );
+
+    blocTest<TaskBloc, TaskState>(
+      'should update filter state to pending and completed correctly',
+      build: () => taskBloc,
+      seed: () => TaskLoaded(tasks: [tTask, tCompletedTask]),
+      act: (bloc) => bloc.add(const FilterTasksEvent(TaskFilter.pending)),
+      expect: () => [
+        TaskLoaded(tasks: [tTask, tCompletedTask], filter: TaskFilter.pending),
+      ],
+      verify: (bloc) {
+        final state = bloc.state as TaskLoaded;
+        expect(state.filteredTasks, equals([tTask]));
+      },
+    );
+
+    blocTest<TaskBloc, TaskState>(
+      'should return completed tasks when filter is set to completed',
+      build: () => taskBloc,
+      seed: () => TaskLoaded(tasks: [tTask, tCompletedTask]),
+      act: (bloc) => bloc.add(const FilterTasksEvent(TaskFilter.completed)),
+      expect: () => [
+        TaskLoaded(tasks: [tTask, tCompletedTask], filter: TaskFilter.completed),
+      ],
+      verify: (bloc) {
+        final state = bloc.state as TaskLoaded;
+        expect(state.filteredTasks, equals([tCompletedTask]));
+      },
+    );
+  });
+
   group('FilterTasksEvent & SearchTasksEvent', () {
     blocTest<TaskBloc, TaskState>(
       'should update filter and search query when state is TaskLoaded',
