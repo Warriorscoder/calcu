@@ -5,6 +5,7 @@ import '../bloc/task_bloc.dart';
 import '../bloc/task_event.dart';
 import '../bloc/task_state.dart';
 import '../widgets/empty_tasks_view.dart';
+import '../widgets/summary_card.dart';
 import '../widgets/task_filter_tab_bar.dart';
 import '../widgets/task_input_bar.dart';
 import '../widgets/task_search_bar.dart';
@@ -34,8 +35,15 @@ class TodoListScreen extends StatelessWidget {
             BlocBuilder<TaskBloc, TaskState>(
               builder: (context, state) {
                 if (state is TaskLoaded) {
+                  final completedCount =
+                      state.tasks.where((t) => t.isCompleted).length;
                   return Column(
                     children: [
+                      if (state.tasks.isNotEmpty)
+                        SummaryCard(
+                          totalTasks: state.tasks.length,
+                          completedTasks: completedCount,
+                        ),
                       TaskSearchBar(
                         initialQuery: state.searchQuery,
                         onSearchChanged: (query) {

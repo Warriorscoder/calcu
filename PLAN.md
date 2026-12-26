@@ -185,7 +185,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #34**: Search Bar component  
   - **Branch**: `add-search-bar-widget`  
   - **Commit**: `add search bar widget for filtering tasks`
-- [ ] **PR #35**: Summary Card component  
+- [x] **PR #35**: Summary Card component  
   - **Branch**: `add-summary-card-widget`  
   - **Commit**: `add task summary progress card`
 - [ ] **PR #36**: Clear Completed Action Bar component  
