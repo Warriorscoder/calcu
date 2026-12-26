@@ -176,7 +176,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #31**: Filter event handling in BLoC  
   - **Branch**: `add-filter-bloc-event`  
   - **Commit**: `add task filter state logic`
-- [ ] **PR #32**: Task Filter Tab Bar component  
+- [x] **PR #32**: Task Filter Tab Bar component  
   - **Branch**: `add-filter-tab-bar`  
   - **Commit**: `add task filter tab bar widget`
 - [ ] **PR #33**: Search event handling in BLoC  
