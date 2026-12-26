@@ -5,6 +5,7 @@ import '../bloc/task_bloc.dart';
 import '../bloc/task_event.dart';
 import '../bloc/task_state.dart';
 import '../widgets/clear_completed_action_bar.dart';
+import '../widgets/delete_confirmation_dialog.dart';
 import '../widgets/empty_tasks_view.dart';
 import '../widgets/summary_card.dart';
 import '../widgets/task_filter_tab_bar.dart';
@@ -92,10 +93,14 @@ class TodoListScreen extends StatelessWidget {
                                 .read<TaskBloc>()
                                 .add(ToggleTaskEvent(task));
                           },
-                          onDelete: () {
-                            context
-                                .read<TaskBloc>()
-                                .add(DeleteTaskEvent(task.id));
+                          onDelete: () async {
+                            final confirmed =
+                                await DeleteConfirmationDialog.show(context);
+                            if (confirmed == true && context.mounted) {
+                              context
+                                  .read<TaskBloc>()
+                                  .add(DeleteTaskEvent(task.id));
+                            }
                           },
                         );
                       },

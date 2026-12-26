@@ -191,7 +191,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #36**: Clear Completed Action Bar component  
   - **Branch**: `add-clear-completed-bar`  
   - **Commit**: `add action bar for clearing completed tasks`
-- [ ] **PR #37**: Delete Confirmation Dialog component  
+- [x] **PR #37**: Delete Confirmation Dialog component  
   - **Branch**: `add-delete-dialog`  
   - **Commit**: `add delete confirmation dialog`
 - [ ] **PR #38**: Theme Cubit state management  
