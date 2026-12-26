@@ -14,7 +14,6 @@ import '../widgets/summary_card.dart';
 import '../widgets/task_filter_tab_bar.dart';
 import '../widgets/task_input_bar.dart';
 import '../widgets/task_search_bar.dart';
-import '../widgets/task_tile.dart';
 import '../widgets/todo_header.dart';
 
 class TodoListScreen extends StatelessWidget {
