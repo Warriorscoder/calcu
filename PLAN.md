@@ -208,33 +208,33 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 
 ### DAY 5: Animations, Testing, CI/CD & Final Release (PR #41 - #50)
 
-- [ ] **PR #41**: Animated List transitions  
+- [x] **PR #41**: Animated List transitions  
   - **Branch**: `add-list-animations`  
   - **Commit**: `add animated list for task additions and removals`
-- [ ] **PR #42**: Micro-interaction animations  
+- [x] **PR #42**: Micro-interaction animations  
   - **Branch**: `add-tile-animations`  
   - **Commit**: `add checkbox bounce and strikethrough animation`
-- [ ] **PR #43**: Swipe-to-Delete feature  
+- [x] **PR #43**: Swipe-to-Delete feature  
   - **Branch**: `add-swipe-to-delete`  
   - **Commit**: `add dismissible swipe to delete gesture`
-- [ ] **PR #44**: Use case unit tests  
+- [x] **PR #44**: Use case unit tests  
   - **Branch**: `add-usecase-tests`  
   - **Commit**: `add unit tests for task domain use cases`
-- [ ] **PR #45**: Task BLoC unit tests  
+- [x] **PR #45**: Task BLoC unit tests  
   - **Branch**: `add-bloc-tests`  
   - **Commit**: `add unit tests for task bloc`
-- [ ] **PR #46**: Widget UI tests  
+- [x] **PR #46**: Widget UI tests  
   - **Branch**: `add-widget-tests`  
   - **Commit**: `add widget tests for task tile and input bar`
-- [ ] **PR #47**: Golden tests for light/dark mode  
+- [x] **PR #47**: Golden tests for light/dark mode  
   - **Branch**: `add-golden-tests`  
   - **Commit**: `add golden tests for todo screen`
-- [ ] **PR #48**: Integration tests  
+- [x] **PR #48**: Integration tests  
   - **Branch**: `add-integration-test`  
   - **Commit**: `add end to end integration test`
-- [ ] **PR #49**: GitHub Actions CI workflow  
+- [x] **PR #49**: GitHub Actions CI workflow  
   - **Branch**: `setup-github-actions`  
   - **Commit**: `add github actions workflow for test and analyze`
-- [ ] **PR #50**: Final Polish & 1.0.0 Release  
+- [x] **PR #50**: Final Polish & 1.0.0 Release  
   - **Branch**: `prepare-release-v1`  
   - **Commit**: `polish UI update launcher icons and bump version to 1.0.0`
