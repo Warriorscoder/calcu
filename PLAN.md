@@ -188,7 +188,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #35**: Summary Card component  
   - **Branch**: `add-summary-card-widget`  
   - **Commit**: `add task summary progress card`
-- [ ] **PR #36**: Clear Completed Action Bar component  
+- [x] **PR #36**: Clear Completed Action Bar component  
   - **Branch**: `add-clear-completed-bar`  
   - **Commit**: `add action bar for clearing completed tasks`
 - [ ] **PR #37**: Delete Confirmation Dialog component  

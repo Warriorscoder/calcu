@@ -4,6 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../bloc/task_bloc.dart';
 import '../bloc/task_event.dart';
 import '../bloc/task_state.dart';
+import '../widgets/clear_completed_action_bar.dart';
 import '../widgets/empty_tasks_view.dart';
 import '../widgets/summary_card.dart';
 import '../widgets/task_filter_tab_bar.dart';
@@ -54,6 +55,14 @@ class TodoListScreen extends StatelessWidget {
                         currentFilter: state.filter,
                         onFilterSelected: (filter) {
                           context.read<TaskBloc>().add(FilterTasksEvent(filter));
+                        },
+                      ),
+                      ClearCompletedActionBar(
+                        completedCount: completedCount,
+                        onClearCompleted: () {
+                          context
+                              .read<TaskBloc>()
+                              .add(const ClearCompletedTasksEvent());
                         },
                       ),
                     ],
