@@ -20,6 +20,14 @@ class TaskTile extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
+    final textColor = task.isCompleted
+        ? (isDark
+            ? AppColors.textSecondaryDark
+            : AppColors.textSecondaryLight)
+        : (isDark
+            ? AppColors.textPrimaryDark
+            : AppColors.textPrimaryLight);
+
     return Card(
       margin: const EdgeInsets.symmetric(
         horizontal: LayoutConstants.paddingM,
@@ -35,28 +43,30 @@ class TaskTile extends StatelessWidget {
           horizontal: LayoutConstants.paddingM,
           vertical: LayoutConstants.paddingXS,
         ),
-        leading: Checkbox(
-          value: task.isCompleted,
-          onChanged: onToggle,
-          activeColor: AppColors.primary,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(LayoutConstants.radiusS),
+        leading: AnimatedScale(
+          scale: task.isCompleted ? 1.15 : 1.0,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeInOut,
+          child: Checkbox(
+            value: task.isCompleted,
+            onChanged: onToggle,
+            activeColor: AppColors.primary,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(LayoutConstants.radiusS),
+            ),
           ),
         ),
-        title: Text(
-          task.title,
+        title: AnimatedDefaultTextStyle(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeInOut,
           style: TextStyle(
             fontSize: 16,
-            color: task.isCompleted
-                ? (isDark
-                    ? AppColors.textSecondaryDark
-                    : AppColors.textSecondaryLight)
-                : (isDark
-                    ? AppColors.textPrimaryDark
-                    : AppColors.textPrimaryLight),
+            color: textColor,
             decoration:
                 task.isCompleted ? TextDecoration.lineThrough : TextDecoration.none,
+            decorationColor: textColor,
           ),
+          child: Text(task.title),
         ),
         trailing: IconButton(
           icon: const Icon(Icons.delete_outline),
