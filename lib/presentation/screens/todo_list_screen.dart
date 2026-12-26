@@ -6,6 +6,7 @@ import '../../core/services/snackbar_service.dart';
 import '../bloc/task_bloc.dart';
 import '../bloc/task_event.dart';
 import '../bloc/task_state.dart';
+import '../widgets/animated_task_list.dart';
 import '../widgets/clear_completed_action_bar.dart';
 import '../widgets/delete_confirmation_dialog.dart';
 import '../widgets/empty_tasks_view.dart';
@@ -93,29 +94,21 @@ class TodoListScreen extends StatelessWidget {
                     if (tasks.isEmpty) {
                       return const EmptyTasksView();
                     }
-                    return ListView.builder(
-                      itemCount: tasks.length,
-                      itemBuilder: (context, index) {
-                        final task = tasks[index];
-                        return TaskTile(
-                          task: task,
-                          onToggle: (_) {
-                            context
-                                .read<TaskBloc>()
-                                .add(ToggleTaskEvent(task));
-                          },
-                          onDelete: () async {
-                            final confirmed =
-                                await DeleteConfirmationDialog.show(context);
-                            if (confirmed == true && context.mounted) {
-                              context
-                                  .read<TaskBloc>()
-                                  .add(DeleteTaskEvent(task.id));
-                              SnackBarService.showInfo(
-                                  context, AppStrings.taskDeleted);
-                            }
-                          },
-                        );
+                    return AnimatedTaskList(
+                      tasks: tasks,
+                      onToggle: (task) {
+                        context.read<TaskBloc>().add(ToggleTaskEvent(task));
+                      },
+                      onDelete: (task) async {
+                        final confirmed =
+                            await DeleteConfirmationDialog.show(context);
+                        if (confirmed == true && context.mounted) {
+                          context
+                              .read<TaskBloc>()
+                              .add(DeleteTaskEvent(task.id));
+                          SnackBarService.showInfo(
+                              context, AppStrings.taskDeleted);
+                        }
                       },
                     );
                   } else if (state is TaskError) {
