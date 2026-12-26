@@ -9,3 +9,4 @@ export 'task_search_bar.dart';
 export 'summary_card.dart';
 export 'clear_completed_action_bar.dart';
 export 'delete_confirmation_dialog.dart';
+export 'theme_toggle_button.dart';

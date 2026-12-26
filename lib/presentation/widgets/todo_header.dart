@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/constants/layout_constants.dart';
+import 'theme_toggle_button.dart';
 
 class TodoHeader extends StatelessWidget {
   final String title;
@@ -56,11 +57,10 @@ class TodoHeader extends StatelessWidget {
               ],
             ],
           ),
-          if (actions != null)
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: actions!,
-            ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: actions ?? const [ThemeToggleButton()],
+          ),
         ],
       ),
     );
