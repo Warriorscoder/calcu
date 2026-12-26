@@ -194,7 +194,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #37**: Delete Confirmation Dialog component  
   - **Branch**: `add-delete-dialog`  
   - **Commit**: `add delete confirmation dialog`
-- [ ] **PR #38**: Theme Cubit state management  
+- [x] **PR #38**: Theme Cubit state management  
   - **Branch**: `add-theme-cubit`  
   - **Commit**: `add theme cubit for light dark mode switching`
 - [ ] **PR #39**: Theme Switcher button  
