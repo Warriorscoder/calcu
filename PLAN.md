@@ -182,7 +182,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #33**: Search event handling in BLoC  
   - **Branch**: `add-search-bloc-event`  
   - **Commit**: `add task search filtering state`
-- [ ] **PR #34**: Search Bar component  
+- [x] **PR #34**: Search Bar component  
   - **Branch**: `add-search-bar-widget`  
   - **Commit**: `add search bar widget for filtering tasks`
 - [ ] **PR #35**: Summary Card component  
