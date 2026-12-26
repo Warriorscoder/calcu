@@ -10,6 +10,7 @@ import '../../domain/usecases/delete_task.dart';
 import '../../domain/usecases/get_tasks.dart';
 import '../../domain/usecases/toggle_task.dart';
 import '../../presentation/bloc/task_bloc.dart';
+import '../../presentation/bloc/theme_cubit.dart';
 import '../storage/storage_client.dart';
 
 final GetIt sl = GetIt.instance;
@@ -37,7 +38,7 @@ Future<void> setupServiceLocator() async {
   sl.registerLazySingleton(() => DeleteTask(sl()));
   sl.registerLazySingleton(() => ClearCompletedTasks(sl()));
 
-  // BLoC
+  // BLoC & Cubit
   sl.registerFactory(
     () => TaskBloc(
       getTasks: sl(),
@@ -47,4 +48,5 @@ Future<void> setupServiceLocator() async {
       clearCompletedTasks: sl(),
     ),
   );
+  sl.registerFactory(() => ThemeCubit());
 }
