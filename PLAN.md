@@ -197,7 +197,7 @@ To work smoothly on 10 PRs per day without waiting for individual merges or runn
 - [x] **PR #38**: Theme Cubit state management  
   - **Branch**: `add-theme-cubit`  
   - **Commit**: `add theme cubit for light dark mode switching`
-- [ ] **PR #39**: Theme Switcher button  
+- [x] **PR #39**: Theme Switcher button  
   - **Branch**: `add-theme-toggle-button`  
   - **Commit**: `add theme toggle button in header`
 - [ ] **PR #40**: SnackBar feedback service  
